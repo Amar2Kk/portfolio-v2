@@ -16,6 +16,10 @@ Personal portfolio website built with Next.js (App Router), TypeScript and Tailw
 ## Structure
 
 - `src/app/` - App Router routes, layouts and `globals.css`
+- `src/content/projects/*.mdx` - One file per project. Each exports a `metadata` object (`title`, `summary`, `date`, optional `tags`, `url`, `repo`); the filename is the URL slug
+- `src/lib/projects.ts` - Reads the project files (cached with `"use cache"` + `cacheLife("max")`, required because `cacheComponents` is on)
+- `src/app/projects/` - Projects list and `[slug]` detail page (statically generated)
+- `src/mdx-components.tsx` - Global MDX component overrides (required by `@next/mdx`)
 - `public/` - Static assets
 
 ## Conventions
