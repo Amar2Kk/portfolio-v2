@@ -15,6 +15,11 @@ const nextConfig: NextConfig = {
   },
 };
 
-const withMDX = createMDX({});
+const withMDX = createMDX({
+  // Plugins are passed by name so the config stays serialisable for Turbopack.
+  options: {
+    remarkPlugins: [["remark-gfm"]],
+  },
+});
 
 export default withMDX(nextConfig);

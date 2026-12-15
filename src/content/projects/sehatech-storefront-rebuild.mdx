@@ -1,0 +1,45 @@
+export const metadata = {
+  title: "Sehatech storefront rebuild",
+  summary:
+    "Rebuilt a health and wellness e-commerce storefront from scratch on Salla's React platform, taking mobile Lighthouse performance from 33 to 59.",
+  date: "2026-12-01", // went live Dec 2026 (day is an estimate)
+  tags: ["React", "TypeScript", "TanStack", "Salla", "Web performance"],
+  featured: true,
+  role: "Sole technical lead",
+};
+
+{/* TODO: add `url` with the live store link if you want it listed */}
+
+## Overview
+
+Sehatech is a health and wellness e-commerce brand selling mainly in Saudi Arabia.
+After leading its migration to Salla, I rebuilt the storefront from scratch on Salla's
+new server-side-rendered React/TanStack theme platform. The new storefront went live in
+December 2026.
+
+## Results
+
+Lighthouse, averaged across five key pages:
+
+| Metric                   | Mobile before → after    | Desktop before → after |
+| ------------------------ | ------------------------ | ---------------------- |
+| Performance score        | 33 → 59                  | 66 → 87                |
+| First Contentful Paint   | 4.0 s → 1.7 s            | 1.3 s → 0.6 s          |
+| Largest Contentful Paint | 14.0 s → 7.3 s           | 5.1 s → 1.3 s          |
+| Total Blocking Time      | 1,498 ms → 576 ms (-62%) | 47 ms → 8 ms           |
+| Page weight              | 5.0 MB → 2.8 MB (-45%)   | 5.1 MB → 3.2 MB        |
+
+Single-page highlights:
+
+- **Product page (mobile):** 14 → 56, layout shift (CLS) 0.76 → 0.14
+- **Category page (mobile):** 38 → 84, LCP 29 s → 3.4 s
+- **Cart:** mobile 28 → 62, desktop 55 → 91
+- **Bundle page (desktop):** 58 → 86, LCP 11.0 s → 1.1 s
+
+## What I changed
+
+> **TODO:** describe the changes behind these gains (images, scripts, rendering,
+> fonts, third-party pixels, ...). Without this section the case study reads as
+> numbers only.
+
+{/* TODO: before/after screenshots or Lighthouse report captures. Check with Sehatech before publishing internal screenshots. */}

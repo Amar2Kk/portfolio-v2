@@ -10,6 +10,9 @@ export type ProjectMeta = {
   tags?: string[];
   url?: string;
   repo?: string;
+  featured?: boolean;
+  role?: string; // e.g. "Sole developer"
+  status?: string; // e.g. "In progress", "Offline"
 };
 
 export type Project = ProjectMeta & { slug: string };
