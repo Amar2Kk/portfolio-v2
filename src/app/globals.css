@@ -8,9 +8,12 @@
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
+  --font-sans: var(--font-inter);
   --font-mono: var(--font-geist-mono);
-  --font-heading: var(--font-geist-sans);
+  --font-heading: var(--font-inter);
+  --color-brand: var(--brand);
+  --color-brand-foreground: var(--brand-foreground);
+  --color-page: var(--page);
   --color-sidebar-ring: var(--sidebar-ring);
   --color-sidebar-border: var(--sidebar-border);
   --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
@@ -50,6 +53,9 @@
 }
 
 :root {
+  --page: oklch(0.975 0.003 150);
+  --brand: oklch(0.72 0.19 150);
+  --brand-foreground: oklch(0.2 0.05 150);
   --background: oklch(1 0 0);
   --foreground: oklch(0.145 0 0);
   --card: oklch(1 0 0);
@@ -85,6 +91,9 @@
 }
 
 .dark {
+  --page: oklch(0.13 0.004 150);
+  --brand: oklch(0.78 0.19 150);
+  --brand-foreground: oklch(0.18 0.05 150);
   --background: oklch(0.145 0 0);
   --foreground: oklch(0.985 0 0);
   --card: oklch(0.205 0 0);
@@ -118,11 +127,78 @@
   --sidebar-ring: oklch(0.556 0 0);
 }
 
+/* Bento tile tints: soft pastel in light, deep and muted in dark.
+   Use with the .tint-* classes; the tile reads --tile and --tile-ink. */
+.tint-white { --tile: oklch(1 0 0); --tile-ink: oklch(0.5 0 0); }
+.tint-green { --tile: oklch(0.95 0.05 150); --tile-ink: oklch(0.45 0.12 150); }
+.tint-blue { --tile: oklch(0.95 0.035 250); --tile-ink: oklch(0.47 0.13 255); }
+.tint-violet { --tile: oklch(0.95 0.035 295); --tile-ink: oklch(0.48 0.15 295); }
+.tint-pink { --tile: oklch(0.95 0.035 350); --tile-ink: oklch(0.5 0.16 355); }
+.tint-orange { --tile: oklch(0.95 0.045 60); --tile-ink: oklch(0.52 0.14 50); }
+.tint-yellow { --tile: oklch(0.96 0.06 95); --tile-ink: oklch(0.5 0.11 85); }
+.tint-sky { --tile: oklch(0.95 0.04 220); --tile-ink: oklch(0.48 0.11 225); }
+.dark .tint-white { --tile: oklch(0.2 0 0); --tile-ink: oklch(0.72 0 0); }
+.dark .tint-green { --tile: oklch(0.24 0.045 150); --tile-ink: oklch(0.8 0.14 150); }
+.dark .tint-blue { --tile: oklch(0.23 0.045 255); --tile-ink: oklch(0.8 0.1 250); }
+.dark .tint-violet { --tile: oklch(0.23 0.05 295); --tile-ink: oklch(0.8 0.11 295); }
+.dark .tint-pink { --tile: oklch(0.24 0.05 350); --tile-ink: oklch(0.82 0.11 350); }
+.dark .tint-orange { --tile: oklch(0.25 0.05 55); --tile-ink: oklch(0.82 0.12 60); }
+.dark .tint-yellow { --tile: oklch(0.25 0.045 90); --tile-ink: oklch(0.85 0.11 92); }
+.dark .tint-sky { --tile: oklch(0.24 0.045 225); --tile-ink: oklch(0.82 0.09 220); }
+
+/* Konami-code "RGB mode": a nod to PC building. */
+@property --rgb-hue {
+  syntax: "<number>";
+  inherits: true;
+  initial-value: 0;
+}
+.rgb-mode {
+  animation: rgb-cycle 4s linear infinite;
+}
+.rgb-mode [data-tile] {
+  box-shadow:
+    0 0 0 2px oklch(0.75 0.2 calc(var(--rgb-hue) * 1deg)),
+    0 0 32px -6px oklch(0.75 0.2 calc(var(--rgb-hue) * 1deg));
+}
+@keyframes rgb-cycle {
+  to { --rgb-hue: 360; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .rgb-mode { animation: none; --rgb-hue: 150; }
+}
+
+/* Bento tiles rise in as they scroll into view (no JS, so no hydration clash). */
+@keyframes tile-in {
+  from { opacity: 0; transform: translateY(28px) scale(0.98); }
+}
+@media (prefers-reduced-motion: no-preference) {
+  @supports (animation-timeline: view()) {
+    [data-tile] {
+      animation: tile-in linear both;
+      animation-timeline: view();
+      animation-range: entry 0% entry 35%;
+    }
+  }
+}
+
+@keyframes eq {
+  0%, 100% { transform: scaleY(0.3); }
+  50% { transform: scaleY(1); }
+}
+
 @layer base {
   * {
     @apply border-border outline-ring/50;
   }
   body {
-    @apply bg-background text-foreground font-sans;
+    @apply bg-page text-foreground font-sans;
   }
+}
+
+/* Theme switch: the circular reveal is animated from ThemeToggle, so turn
+   off the default cross-fade. */
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation: none;
+  mix-blend-mode: normal;
 }

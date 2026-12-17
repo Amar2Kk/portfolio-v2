@@ -1,11 +1,14 @@
 import type { Metadata } from "next";
-import { Geist, Geist_Mono } from "next/font/google";
+import { Inter, Geist_Mono } from "next/font/google";
 import "lenis/dist/lenis.css";
 import "./globals.css";
 import { SmoothScroll } from "@/components/motion/smooth-scroll";
+import { ThemeProvider } from "@/components/theme/theme-provider";
+import { Toaster } from "@/components/theme/toaster";
+import { profile } from "@/content/site";
 
-const geistSans = Geist({
-  variable: "--font-geist-sans",
+const inter = Inter({
+  variable: "--font-inter",
   subsets: ["latin"],
 });
 
@@ -15,19 +18,27 @@ const geistMono = Geist_Mono({
 });
 
 export const metadata: Metadata = {
-  title: { default: "Ammar Abbas", template: "%s · Ammar Abbas" },
-  description: "Portfolio of Ammar Abbas",
+  metadataBase: new URL(profile.url),
+  title: {
+    default: `${profile.name} · ${profile.role}`,
+    template: `%s · ${profile.name}`,
+  },
+  description: profile.description,
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html
       lang="en"
-      className={`${geistSans.variable} ${geistMono.variable} h-full antialiased`}
+      suppressHydrationWarning
+      className={`${inter.variable} ${geistMono.variable} h-full antialiased`}
     >
-      <body className="min-h-full flex flex-col">
-        <SmoothScroll />
-        {children}
+      <body className="flex min-h-full flex-col">
+        <ThemeProvider>
+          <SmoothScroll />
+          <Toaster />
+          {children}
+        </ThemeProvider>
       </body>
     </html>
   );
