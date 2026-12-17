@@ -39,7 +39,7 @@ don't put it on the site.
 - React, Next.js and Node.js engineer who owns products from first commit to production.
 
 **Supporting line:**
-> Currently leading engineering at Sehatech, a health and wellness e-commerce brand selling in Saudi Arabia. I rebuilt its storefront and lifted mobile Lighthouse performance from 33 to 59, averaged across five key pages.
+> Currently the only engineer at Sehatech, a health and wellness e-commerce brand selling in Saudi Arabia. I rebuilt its storefront and lifted mobile Lighthouse performance from 33 to 59, averaged across five key pages.
 
 **CTAs:** View my work · Download CV · Contact me
 
@@ -56,7 +56,7 @@ don't put it on the site.
 >
 > Today I'm a Full Stack Engineer at Sehatech, a health and wellness e-commerce brand
 > selling in Saudi Arabia. I joined as the second engineer, led the company's urgent
-> migration to Salla, and have been its sole technical lead since September 2025,
+> migration to Salla, and have been its only engineer since September 2025,
 > reporting directly to the CEO. I've since rebuilt the storefront from scratch on
 > Salla's new React platform and run the automation layer that connects the store to
 > marketing and analytics tools.
@@ -79,7 +79,7 @@ Health and wellness e-commerce brand selling mainly in Saudi Arabia.
 
 - Joined as the second engineer alongside the CTO and shipped features on the custom platform (Vue, Nuxt, Tailwind CSS, tRPC, Hono, Drizzle ORM, TanStack Query, Zod).
 - Led the urgent migration from the custom platform to **Salla** (triggered by checkout problems) end to end, building the store theme on Salla's Twig-based **Twilight** engine, including all pixel and analytics integrations.
-- **Sole technical lead since Sep 2025**, reporting directly to the CEO.
+- **Sole engineer since Sep 2025**, reporting directly to the CEO.
 - Built and runs the **n8n automation layer**: Salla events to Klaviyo and Triple Whale, order sync to Google Sheets, low-stock inventory alerts.
 - **Rebuilt the storefront from scratch** on Salla's new server-side-rendered React/TanStack theme platform (live Dec 2026). Lighthouse, averaged across 5 key pages:
 
@@ -221,7 +221,7 @@ Wording rule: call Forward a **digital badge**, not a certificate. Its modules w
 - **-45%** mobile page weight
 - **30k+** unique visitors a month on Party Animals Hub (Cloudflare)
 - **4** merged PRs to Medusa
-- **Sole technical lead** at an e-commerce brand since Sep 2025
+- **Sole engineer** at an e-commerce brand since Sep 2025
 - **2.5+ years** shipping production web apps professionally (since May 2024)
 
 ---
@@ -268,8 +268,8 @@ These are in the private profile but don't belong on a portfolio:
 - Salary expectations or minimum pay
 - Visa / work-authorization details beyond "open to relocation"
 - Why you're looking (the role drifting into non-engineering work); keep that for interviews
-- Anything negative about the CTO leaving; just say "sole technical lead since Sep 2025"
+- Anything negative about the CTO leaving; just say "sole engineer since Sep 2025"
 - Internal Sehatech or client data, dashboards or customer info without permission
 - Phone number: optional. Email plus LinkedIn is enough and keeps spam down
 - Gloscale (never list it: contract signed, no work done)
-- Claims beyond the facts: no "Tech Lead" title, no expert-level Vue/Nuxt/tRPC, no invented traffic peaks
+- Claims beyond the facts: no "Tech Lead" or "technical lead" title (Ammar is not a lead), no expert-level Vue/Nuxt/tRPC, no invented traffic peaks

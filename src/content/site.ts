@@ -8,7 +8,7 @@ export const profile = {
   tagline:
     "I build fast e-commerce storefronts and the systems behind them, from database to deployment.",
   intro:
-    "Currently leading engineering at Sehatech, a health and wellness e-commerce brand selling in Saudi Arabia. I rebuilt its storefront and lifted mobile Lighthouse performance from 33 to 59, averaged across five key pages.",
+    "Currently the only engineer at Sehatech, a health and wellness e-commerce brand selling in Saudi Arabia. I rebuilt its storefront and lifted mobile Lighthouse performance from 33 to 59, averaged across five key pages.",
   availability: "Open to remote roles and relocation",
   description:
     "Full-stack engineer (React, Next.js, Node.js, TypeScript) building fast e-commerce storefronts, dashboards and automation. Based in Egypt, working remotely.",
@@ -59,7 +59,7 @@ export const experience: Job[] = [
     points: [
       "Joined as the second engineer and shipped features on the custom platform (Vue, Nuxt, tRPC, Hono, Drizzle).",
       "Led the urgent migration to Salla end to end, building the store theme on Salla's Twig-based Twilight engine with all pixel and analytics integrations.",
-      "Sole technical lead since Sep 2025, reporting directly to the CEO.",
+      "Sole engineer since Sep 2025, reporting directly to the CEO.",
       "Built and run the n8n automation layer: Salla events to Klaviyo and Triple Whale, order sync to Google Sheets, low-stock alerts.",
       "Rebuilt the storefront from scratch on Salla's server-side-rendered React/TanStack platform: mobile Lighthouse 33 → 59 and desktop 66 → 87, averaged across five key pages.",
     ],
