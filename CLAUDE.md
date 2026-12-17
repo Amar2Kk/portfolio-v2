@@ -31,7 +31,7 @@ No custom design yet: a new one is to be built from scratch.
 
 - shadcn/ui on Base UI (`@base-ui/react`, `base-nova` style), components in `src/components/ui/`. Add more with `pnpm dlx shadcn@latest add <name>`; config in `components.json`. Icons from `lucide-react`, `cn` from shadcn's `cn` package (re-exported in `src/lib/utils.ts`)
 - Theme tokens are shadcn's default neutral palette in `globals.css` (`:root`, plus a `.dark` class variant)
-- Animation: GSAP (ScrollTrigger, SplitText, `useGSAP`). Import from `@/lib/gsap`, which registers the plugins. Respect `prefers-reduced-motion`
+- Animation: GSAP (ScrollTrigger, SplitText, `useGSAP`). Import from `@/lib/gsap`, which registers the plugins. Lenis smooth scroll (`src/components/motion/smooth-scroll.tsx`, mounted in the root layout) runs on GSAP's ticker so ScrollTrigger stays in sync. `motion` (Motion for React) is also installed. Respect `prefers-reduced-motion`
 - MDX prose uses `@tailwindcss/typography`
 
 ## Conventions
