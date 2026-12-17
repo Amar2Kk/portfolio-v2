@@ -35,6 +35,8 @@ Personal portfolio website built with Next.js (App Router), TypeScript and Tailw
 
 ## UI
 
+The design system (tokens, tints, type, radii, components, motion, voice, accessibility) is documented in `DESIGN.md`; keep it in step with the code.
+
 bento.me-style layout: sticky profile column (photo, bio, chat) beside a 4-column bento grid of tinted tiles. Light and dark via `next-themes` (class strategy), green `--brand` accent, Inter.
 
 - shadcn/ui on Base UI (`@base-ui/react`, `base-nova` style), components in `src/components/ui/`. Add more with `pnpm dlx shadcn@latest add <name>`; config in `components.json`. Icons from `lucide-react`, `cn` from shadcn's `cn` package (re-exported in `src/lib/utils.ts`)
