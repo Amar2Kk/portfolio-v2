@@ -27,6 +27,8 @@ Personal portfolio website built with Next.js (App Router), TypeScript and Tailw
 - `src/components/bento/` - Home page bento tiles (`tile.tsx` has the `Tile` base, sizes and tints); live tiles: GitHub, location/weather, Spotify and Steam (`now-tiles.tsx` polls `/api/now`)
 - `src/components/chat/` - Chat card: suggestion chips and follow-ups (`canned.tsx`), built-in answers that type themselves out (`reveal.tsx`), AI answers streamed from `/api/chat`, the cycling heading, easter eggs ("gg", "pizza time", Konami → RGB mode)
 - `src/components/profile-column.tsx` - Left column: profile card (with `profile-stats.tsx` numbers and the `profile-drawer.tsx` quick-actions tray) above the chat
+- `src/components/brand/aa-mark.tsx` - The double-A logo mark (`AaMark`, `AA_PATHS`); favicon in `src/app/icon.svg`
+- `src/components/motion/intro.tsx` - First-visit intro (mark draws, fills, flies into the profile card); `bento-motion.tsx` waits for its `INTRO_REVEAL` event
 - `src/components/theme/` - next-themes provider, the one-button theme toggle (circular View Transition reveal) and the Ding toaster
 - `src/lib/live/` - Server data: GitHub contributions, Steam, Spotify, Open-Meteo weather (fail soft, return null)
 - `src/lib/chat/` - Chat system prompt built from the content files, plus in-memory rate limits

@@ -27,6 +27,20 @@ numbers).
 - **Mobile:** one column; profile card, its quick actions as a row under it,
   then a fixed-height (30rem) chat card, then the grid.
 
+## Brand mark
+
+The double-A monogram (`src/components/brand/aa-mark.tsx`): two solid,
+crossbar-less A's that lean at one angle (63.4°) with 8-unit legs on a 28-unit
+height; the first A's right leg stops 2 units short of the second A's left leg.
+`AaMark` draws it in `currentColor` on a viewBox cropped to the forms
+(`0 2 50 28`), so it sits on its baseline.
+
+- **On the page:** at the end of the profile card's name row, 28px wide, in
+  `text-foreground`. It's flat and one colour, like the tiles: no gradients or
+  effects on the mark itself.
+- **Favicon:** `src/app/icon.svg`, the mark in off-white on a dark rounded
+  tile, so it reads on light and dark browser chrome.
+
 ## Colour
 
 Tokens live in `src/app/globals.css` (`:root` and `.dark`), in OKLCH. The base
@@ -132,6 +146,13 @@ shows the end state with no movement.
   erases; the "Thinking…" loader waves.
 - **Feedback:** copy draws a check; toasts chime; buttons press with a slight
   scale; linked tiles lift on hover.
+- **First-load intro** (`src/components/motion/intro.tsx`): on a visitor's
+  first visit only (remembered in `localStorage`), the mark draws as a
+  hairline outline, fills, catches one green glint, then flies into its place
+  in the profile card while the page fades in and the hero entrance and
+  count-ups start. About 3.5s; any click, scroll, touch or key skips it. An
+  inline script in `<head>` decides before first paint, so returning visitors
+  never see a flash, and reduced motion skips it entirely.
 - **Ambient motion** pauses when it isn't seen (hidden tab) and never runs
   more than one loop in the same spot.
 

@@ -193,6 +193,14 @@
   body {
     @apply bg-page text-foreground font-sans;
   }
+  /* First-load intro (components/motion/intro.tsx) holds the page still. */
+  html[data-intro="play"] {
+    overflow: hidden;
+  }
+  /* The mark in the profile card waits for the flying one to land. */
+  html[data-intro="play"] [data-aa-target] {
+    opacity: 0;
+  }
 }
 
 /* Theme switch: the circular reveal is animated from ThemeToggle, so turn

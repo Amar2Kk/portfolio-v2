@@ -1,6 +1,7 @@
 import { existsSync } from "node:fs";
 import path from "node:path";
 import Image from "next/image";
+import { AaMark } from "@/components/brand/aa-mark";
 import { Chat } from "@/components/chat/chat";
 import type { ProjectSummary } from "@/components/chat/canned";
 import { ProfileDrawer } from "@/components/profile-drawer";
@@ -41,6 +42,10 @@ export function ProfileColumn({ projects }: { projects: ProjectSummary[] }) {
                   {profile.role}
                 </p>
               </div>
+              <AaMark
+                data-aa-target
+                className="w-7 shrink-0 self-start text-foreground"
+              />
             </div>
             <p className="text-sm text-pretty text-muted-foreground">
               {profile.tagline}
